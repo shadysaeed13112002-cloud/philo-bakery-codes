@@ -1,0 +1,558 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PHILO BAKERY · page code</title><style>body{background:#151718;color:#F8F5EF;font:15px "IBM Plex Sans Arabic",Inter,system-ui,sans-serif;margin:0;padding:24px 32px}h1{color:#C5A46D;margin:0 0 4px}h1 b{color:#008ACD}.sub{color:#9a9a9a;font-size:13px;margin:0 0 8px}#live{font-size:13px;color:#7fc8a5;margin:0}nav{position:sticky;top:0;background:#151718;padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;z-index:2}nav a{color:#C5A46D;border:1px solid #C5A46D;padding:6px 14px;text-decoration:none;border-radius:999px}nav a i{display:none;width:9px;height:9px;border-radius:50%;background:#F2B84B;margin-inline-start:8px}nav a.has i{display:inline-block}section{scroll-margin-top:60px;margin:20px 0;border-top:1px solid #333;padding-top:8px}h2{color:#C5A46D}.f{margin:14px 0}.h{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}.h span{color:#888;font-size:13px}.h em{display:none;font-style:normal;font-size:13px;font-weight:700;background:#F2B84B;color:#151718;padding:3px 12px;border-radius:999px}.new .h em{display:inline-block}.new textarea{border-color:#F2B84B}button{margin-inline-start:auto;background:#C5A46D;color:#151718;border:0;padding:8px 22px;font-weight:700;cursor:pointer;border-radius:999px}button.ok{background:#174D3B;color:#fff}textarea{width:100%;box-sizing:border-box;background:#1f2427;color:#ddd;border:1px solid #333;border-radius:8px;font:12px monospace;padding:12px;height:72vh}@media(max-width:600px){body{padding:16px}}</style></head><body><h1>PHILO <b>BAKERY</b> · page code</h1><p class="sub">Press Copy: one click copies the whole page.</p><p class="sub" dir="rtl">الصفحة بتتحدّث لوحدها. لو ظهرت علامة صفرا يبقى الكود اتعدّل: انسخه تاني كله وحطه مكان القديم.</p><p id="live" dir="rtl"></p><div class="f" data-k="page.html" data-h="b969422a27c8" data-at="0"><div class="h"><b>Full page code</b><span>28 KB</span><em></em><button type="button">Copy</button></div><textarea readonly dir="ltr">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;فيلو كيك آند كوكيز | Philo Cake &amp; Cookies&lt;/title&gt;
+
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&amp;family=Playfair+Display:ital,wght@1,600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css&quot;&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+
+    &lt;script&gt;
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: &#x27;#fdfbf7&#x27;,
+                        beige: &#x27;#f4e6d4&#x27;,
+                        brown: {
+                            light: &#x27;#8c6b5d&#x27;,
+                            DEFAULT: &#x27;#5c3a21&#x27;,
+                            dark: &#x27;#3e2413&#x27;
+                        },
+                        orange: {
+                            soft: &#x27;#e07a5f&#x27;,
+                            hover: &#x27;#c96449&#x27;
+                        },
+                        whatsapp: &#x27;#25D366&#x27;
+                    },
+                    fontFamily: {
+                        arabic: [&#x27;Tajawal&#x27;, &#x27;sans-serif&#x27;],
+                        english: [&#x27;Playfair Display&#x27;, &#x27;serif&#x27;],
+                    }
+                }
+            }
+        }
+    &lt;/script&gt;
+
+    &lt;style&gt;
+        body {
+            font-family: &#x27;Tajawal&#x27;, sans-serif;
+            background-color: #fdfbf7;
+            color: #5c3a21;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f4e6d4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8c6b5d;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5c3a21;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(92, 58, 33, 0.8), rgba(92, 58, 33, 0.4));
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;antialiased&quot;&gt;
+
+    &lt;!-- Navbar --&gt;
+    &lt;nav class=&quot;fixed w-full z-50 transition-all duration-300 bg-cream/95 backdrop-blur-sm shadow-sm border-b border-beige/50&quot; id=&quot;navbar&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;&gt;
+            &lt;div class=&quot;flex justify-between items-center h-20&quot;&gt;
+
+                &lt;!-- Logo --&gt;
+                &lt;div class=&quot;flex-shrink-0 flex items-center gap-2 cursor-pointer&quot; onclick=&quot;window.scrollTo(0,0)&quot;&gt;
+                    &lt;i class=&quot;fa-solid fa-wheat-awn text-orange-soft text-2xl&quot;&gt;&lt;/i&gt;
+                    &lt;div class=&quot;flex flex-col leading-tight pt-1&quot;&gt;
+                        &lt;span class=&quot;font-arabic text-xl sm:text-2xl font-bold text-brown-dark&quot;&gt;فيلو كيك آند كوكيز&lt;/span&gt;
+                        &lt;span class=&quot;text-xs font-bold text-brown-light tracking-widest&quot;&gt;مخبوزات بيتي&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Desktop Menu --&gt;
+                &lt;div class=&quot;hidden md:flex space-x-8 space-x-reverse items-center&quot;&gt;
+                    &lt;a href=&quot;#home&quot; class=&quot;text-brown hover:text-orange-soft font-medium transition-colors&quot;&gt;الرئيسية&lt;/a&gt;
+                    &lt;a href=&quot;#intro&quot; class=&quot;text-brown hover:text-orange-soft font-medium transition-colors&quot;&gt;حكايتنا&lt;/a&gt;
+                    &lt;a href=&quot;#products&quot; class=&quot;text-brown hover:text-orange-soft font-medium transition-colors&quot;&gt;قائمة المخبوزات&lt;/a&gt;
+
+                    &lt;a href=&quot;https://wa.me/201065739884&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;bg-brown text-cream px-6 py-2 rounded-full font-bold hover:bg-brown-dark transition-colors shadow-md hover:shadow-lg flex items-center gap-2&quot;&gt;
+                        &lt;i class=&quot;fa-brands fa-whatsapp text-xl&quot;&gt;&lt;/i&gt;
+                        اطلب دلوقتي
+                    &lt;/a&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Mobile Menu Button --&gt;
+                &lt;div class=&quot;md:hidden flex items-center&quot;&gt;
+                    &lt;button id=&quot;mobile-menu-btn&quot; class=&quot;text-brown hover:text-orange-soft focus:outline-none&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-bars text-2xl&quot;&gt;&lt;/i&gt;
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Mobile Menu Panel --&gt;
+        &lt;div id=&quot;mobile-menu&quot; class=&quot;hidden md:hidden bg-cream border-t border-beige&quot;&gt;
+            &lt;div class=&quot;px-4 pt-2 pb-6 space-y-2 flex flex-col&quot;&gt;
+                &lt;a href=&quot;#home&quot; class=&quot;block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg&quot;&gt;الرئيسية&lt;/a&gt;
+                &lt;a href=&quot;#intro&quot; class=&quot;block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg&quot;&gt;حكايتنا&lt;/a&gt;
+                &lt;a href=&quot;#products&quot; class=&quot;block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg&quot;&gt;قائمة المخبوزات&lt;/a&gt;
+
+                &lt;a href=&quot;https://wa.me/201065739884&quot; target=&quot;_blank&quot; class=&quot;mt-4 inline-flex justify-center items-center gap-2 w-full bg-orange-soft text-cream px-6 py-3 rounded-xl font-bold hover:bg-orange-hover transition-colors shadow-md&quot;&gt;
+                    &lt;i class=&quot;fa-brands fa-whatsapp text-xl&quot;&gt;&lt;/i&gt;
+                    اطلب عبر واتساب
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Hero Section --&gt;
+    &lt;section id=&quot;home&quot; class=&quot;relative pt-20 pb-16 md:pt-32 md:pb-32 flex items-center min-h-[90vh]&quot;&gt;
+
+        &lt;div class=&quot;absolute inset-0 z-0&quot;&gt;
+            &lt;img src=&quot;https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&amp;fit=crop&amp;w=1600&amp;q=80&quot; alt=&quot;Philo Bakery Background&quot; class=&quot;w-full h-full object-cover&quot;&gt;
+            &lt;div class=&quot;absolute inset-0 hero-overlay&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full&quot;&gt;
+            &lt;div class=&quot;grid grid-cols-1 lg:grid-cols-2 gap-12 items-center&quot;&gt;
+
+                &lt;div class=&quot;text-center lg:text-right w-full&quot;&gt;
+                    &lt;span class=&quot;inline-block py-1 px-3 rounded-full bg-orange-soft/20 text-cream backdrop-blur-sm border border-orange-soft/30 text-sm font-bold mb-4&quot;&gt;
+                        مخبوزات بيتي من القاهرة من 2020
+                    &lt;/span&gt;
+
+                    &lt;h1 class=&quot;text-4xl md:text-6xl font-bold text-cream leading-tight mb-6&quot;&gt;
+                        تورت وكوكيز.. &lt;br&gt;
+                        &lt;span class=&quot;text-orange-soft pr-2&quot;&gt;تخطف الأنفاس&lt;/span&gt;
+                    &lt;/h1&gt;
+
+                    &lt;p class=&quot;text-lg md:text-xl text-beige mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0&quot;&gt;
+                        تورت مناسبات وكوكيز بتتخبز طازة على طلبك وبتوصل لكل مكان في القاهرة.
+                    &lt;/p&gt;
+
+                    &lt;div class=&quot;flex flex-col sm:flex-row gap-4 justify-center lg:justify-start&quot;&gt;
+                        &lt;a href=&quot;https://wa.me/201065739884&quot; target=&quot;_blank&quot; class=&quot;bg-orange-soft text-cream px-8 py-4 rounded-full font-bold hover:bg-orange-hover transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 text-lg&quot;&gt;
+                            &lt;i class=&quot;fa-brands fa-whatsapp text-2xl&quot;&gt;&lt;/i&gt;
+                            اطلب تورتتك
+                        &lt;/a&gt;
+
+                        &lt;a href=&quot;tel:+201065739884&quot; class=&quot;bg-transparent border-2 border-beige text-beige px-8 py-4 rounded-full font-bold hover:bg-beige hover:text-brown-dark transition-all flex items-center justify-center text-lg&quot;&gt;
+                            سمعنا صوتك
+                        &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Features --&gt;
+                &lt;div class=&quot;flex flex-col gap-5 justify-center items-center lg:items-end mt-8 lg:mt-0&quot;&gt;
+
+                    &lt;div class=&quot;w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform&quot;&gt;
+                        &lt;div class=&quot;bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner&quot;&gt;
+                            &lt;i class=&quot;fa-solid fa-sun text-cream text-xl&quot;&gt;&lt;/i&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;font-bold text-lg leading-tight&quot;&gt;مخبوز طازة، مش مجمّد أبدًا&lt;/span&gt;
+                            &lt;span class=&quot;text-sm text-beige/80 mt-1&quot;&gt;علشان نضمنلك طعم طازج ومميز&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform lg:mr-8&quot;&gt;
+                        &lt;div class=&quot;bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner&quot;&gt;
+                            &lt;i class=&quot;fa-solid fa-truck-fast text-cream text-xl&quot;&gt;&lt;/i&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;font-bold text-lg leading-tight&quot;&gt;توصيل لكل القاهرة&lt;/span&gt;
+                            &lt;span class=&quot;text-sm text-beige/80 mt-1&quot;&gt;تورتتك بتوصلك آمنة لحد باب البيت&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform lg:mr-16&quot;&gt;
+                        &lt;div class=&quot;bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner&quot;&gt;
+                            &lt;i class=&quot;fa-solid fa-leaf text-cream text-xl&quot;&gt;&lt;/i&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;font-bold text-lg leading-tight&quot;&gt;مكونات طبيعية 100%&lt;/span&gt;
+                            &lt;span class=&quot;text-sm text-beige/80 mt-1&quot;&gt;بدون مواد حافظة أو إضافات صناعية&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Introduction Section --&gt;
+    &lt;section id=&quot;intro&quot; class=&quot;py-16 bg-cream&quot;&gt;
+        &lt;div class=&quot;max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center&quot;&gt;
+
+            &lt;span class=&quot;inline-block text-orange-soft font-bold text-lg mb-3&quot;&gt;
+                حكاية بدأت من البيت ❤️
+            &lt;/span&gt;
+
+            &lt;h2 class=&quot;text-3xl md:text-4xl font-bold text-brown-dark mb-6&quot;&gt;
+                من مطبخ فيلو.. لكل بيت في القاهرة
+            &lt;/h2&gt;
+
+            &lt;p class=&quot;text-brown-light text-lg md:text-xl leading-relaxed&quot;&gt;
+                بدأت حكاية فيلو سنة 2020، لما قرر فيلو يحوّل شغفه بالخبز
+                لصناعة مخبوزات وحلويات مميزة من مطبخه.
+                والنهارده، الحلم كبر وبقى فيلو كيك آند كوكيز بيخدم مئات العائلات
+                في القاهرة، وبنقدملهم تورت وكوكيز بتتعمل بحب واهتمام
+                في كل تفصيلة.
+            &lt;/p&gt;
+
+            &lt;div class=&quot;w-24 h-1 bg-orange-soft mx-auto rounded-full mt-8&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Why Philo Section --&gt;
+    &lt;section id=&quot;why-us&quot; class=&quot;py-20 bg-beige&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;&gt;
+
+            &lt;div class=&quot;text-center mb-14&quot;&gt;
+                &lt;span class=&quot;text-orange-soft font-bold text-lg mb-3 block&quot;&gt;
+                    بنحب نكون اختياركم ❤️
+                &lt;/span&gt;
+
+                &lt;h2 class=&quot;text-3xl md:text-4xl font-bold text-brown-dark mb-4&quot;&gt;
+                    ليه فيلو؟
+                &lt;/h2&gt;
+
+                &lt;p class=&quot;text-brown-light text-lg md:text-xl mb-6&quot;&gt;
+                    تلات أسباب بتخلي عملاءنا يرجعوا تاني
+                &lt;/p&gt;
+
+                &lt;div class=&quot;h-1 w-24 bg-orange-soft mx-auto rounded-full&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8&quot;&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-star&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة الأولى&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-heart&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة الثانية&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-gift&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة الثالثة&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-truck-fast&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة الرابعة&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-cake-candles&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة الخامسة&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2&quot;&gt;
+                    &lt;div class=&quot;w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl&quot;&gt;
+                        &lt;i class=&quot;fa-solid fa-thumbs-up&quot;&gt;&lt;/i&gt;
+                    &lt;/div&gt;
+                    &lt;h3 class=&quot;text-xl font-bold text-brown-dark mb-3&quot;&gt;عنوان الميزة السادسة&lt;/h3&gt;
+                    &lt;p class=&quot;text-brown-light leading-relaxed&quot;&gt;اكتب وصف الميزة هنا لاحقًا...&lt;/p&gt;
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Products Section --&gt;
+    &lt;section id=&quot;products&quot; class=&quot;py-20 bg-cream&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;&gt;
+
+            &lt;div class=&quot;text-center mb-16&quot;&gt;
+                &lt;h2 class=&quot;text-3xl md:text-4xl font-bold text-brown-dark mb-4&quot;&gt;قائمة مخبوزاتنا&lt;/h2&gt;
+                &lt;div class=&quot;h-1 w-24 bg-orange-soft mx-auto rounded-full mb-6&quot;&gt;&lt;/div&gt;
+                &lt;p class=&quot;text-brown-light max-w-2xl mx-auto text-lg&quot;&gt;
+                    كل قطعة بتطلع من مطبخنا بتكون مخبوزة مخصوص عشانك، طازة وبأجود الخامات المتاحة.
+                &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;grid grid-cols-1 md:grid-cols-2 gap-12&quot;&gt;
+
+                &lt;!-- Product 1 --&gt;
+                &lt;div class=&quot;group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-beige/60&quot;&gt;
+                    &lt;div class=&quot;relative h-72 overflow-hidden&quot;&gt;
+                        &lt;img src=&quot;https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=800&amp;q=80&quot; alt=&quot;تورت مناسبات&quot; class=&quot;w-full h-full object-cover group-hover:scale-105 transition-transform duration-500&quot;&gt;
+
+                        &lt;div class=&quot;absolute top-4 right-4 bg-cream/90 backdrop-blur-sm text-brown-dark text-sm font-bold px-4 py-1 rounded-full shadow-sm&quot;&gt;
+                            حسب الطلب
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;p-8&quot;&gt;
+                        &lt;h3 class=&quot;text-2xl font-bold text-brown-dark mb-3&quot;&gt;تورت مناسبات&lt;/h3&gt;
+
+                        &lt;p class=&quot;text-brown-light mb-6 leading-relaxed&quot;&gt;
+                            تورتات مصممة خصيصاً لأعياد الميلاد، حفلات الزفاف، والمناسبات الخاصة لتناسب ذوقكم وتكمل فرحتكم.
+                        &lt;/p&gt;
+
+                        &lt;a href=&quot;https://wa.me/201065739884?text=أهلاً، حابب استفسر عن تورت المناسبات&quot; target=&quot;_blank&quot; class=&quot;inline-flex items-center gap-2 text-orange-soft font-bold hover:text-orange-hover transition-colors group-hover:gap-3&quot;&gt;
+                            &lt;span&gt;احجز تورتتك&lt;/span&gt;
+                            &lt;i class=&quot;fa-solid fa-arrow-left mt-1&quot;&gt;&lt;/i&gt;
+                        &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Product 2 --&gt;
+                &lt;div class=&quot;group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-beige/60&quot;&gt;
+                    &lt;div class=&quot;relative h-72 overflow-hidden&quot;&gt;
+                        &lt;img src=&quot;https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&amp;fit=crop&amp;w=800&amp;q=80&quot; alt=&quot;كوكيز حسب الطلب&quot; class=&quot;w-full h-full object-cover group-hover:scale-105 transition-transform duration-500&quot;&gt;
+
+                        &lt;div class=&quot;absolute top-4 right-4 bg-cream/90 backdrop-blur-sm text-brown-dark text-sm font-bold px-4 py-1 rounded-full shadow-sm&quot;&gt;
+                            طازج يومياً
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;p-8&quot;&gt;
+                        &lt;h3 class=&quot;text-2xl font-bold text-brown-dark mb-3&quot;&gt;كوكيز حسب الطلب&lt;/h3&gt;
+
+                        &lt;p class=&quot;text-brown-light mb-6 leading-relaxed&quot;&gt;
+                            كوكيز طازجة وهشة تذوب في الفم، يمكنك طلبها بالنكهات والأشكال التي تفضلها.
+                        &lt;/p&gt;
+
+                        &lt;a href=&quot;https://wa.me/201065739884?text=أهلاً، حابب استفسر عن الكوكيز&quot; target=&quot;_blank&quot; class=&quot;inline-flex items-center gap-2 text-orange-soft font-bold hover:text-orange-hover transition-colors group-hover:gap-3&quot;&gt;
+                            &lt;span&gt;اطلب بوكس الكوكيز&lt;/span&gt;
+                            &lt;i class=&quot;fa-solid fa-arrow-left mt-1&quot;&gt;&lt;/i&gt;
+                        &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- About Section --&gt;
+    &lt;section id=&quot;about&quot; class=&quot;py-20 bg-beige relative overflow-hidden&quot;&gt;
+
+        &lt;div class=&quot;absolute -top-24 -right-24 w-64 h-64 bg-cream rounded-full mix-blend-overlay opacity-50 blur-3xl&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;absolute -bottom-24 -left-24 w-80 h-80 bg-orange-soft rounded-full mix-blend-overlay opacity-20 blur-3xl&quot;&gt;&lt;/div&gt;
+
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10&quot;&gt;
+            &lt;div class=&quot;flex flex-col lg:flex-row items-center gap-16&quot;&gt;
+
+                &lt;div class=&quot;lg:w-1/2 space-y-6&quot;&gt;
+                    &lt;h2 class=&quot;text-3xl md:text-4xl font-bold text-brown-dark&quot;&gt;
+                        عن مخبز فيلو..
+                        &lt;br&gt;
+                        &lt;span class=&quot;text-orange-soft text-2xl md:text-3xl font-english mt-2 block&quot;&gt;
+                            Philo Bakery
+                        &lt;/span&gt;
+                    &lt;/h2&gt;
+
+                    &lt;p class=&quot;text-brown text-lg leading-relaxed&quot;&gt;
+                        بدأت الحكاية من شغفنا برائحة المخبوزات الدافئة في البيت.
+                        إحنا مش مجرد محل حلويات،
+                        &lt;strong&gt;فيلو كيك آند كوكيز&lt;/strong&gt; هو مخبز بيتي في قلب
+                        &lt;strong&gt;القاهرة&lt;/strong&gt;، بيتعامل مع كل أوردر كأنه طالع لأهل البيت.
+                    &lt;/p&gt;
+
+                    &lt;p class=&quot;text-brown text-lg leading-relaxed&quot;&gt;
+                        بنضمنلك نظافة الخامات، الجودة العالية، والإهتمام بأدق تفاصيل التصميم
+                        عشان تورتتك أو الكوكيز بتاعتك تطلع أحلى من الصورة اللي في خيالك.
+                    &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;lg:w-1/2 w-full&quot;&gt;
+                    &lt;div class=&quot;relative&quot;&gt;
+                        &lt;div class=&quot;absolute inset-0 bg-brown rounded-[2rem] transform translate-x-4 translate-y-4&quot;&gt;&lt;/div&gt;
+
+                        &lt;img src=&quot;https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&amp;fit=crop&amp;w=800&amp;q=80&quot; alt=&quot;Baking with love&quot; class=&quot;relative rounded-[2rem] w-full h-[400px] object-cover shadow-xl border-4 border-cream z-10&quot;&gt;
+
+                        &lt;div class=&quot;absolute -left-6 top-10 bg-white p-4 rounded-2xl shadow-xl z-20 animate-bounce&quot; style=&quot;animation-duration: 3s;&quot;&gt;
+                            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+                                &lt;i class=&quot;fa-solid fa-heart text-orange-soft text-2xl&quot;&gt;&lt;/i&gt;
+                                &lt;div&gt;
+                                    &lt;p class=&quot;text-xs text-brown-light font-bold&quot;&gt;مخبوز بحب في&lt;/p&gt;
+                                    &lt;p class=&quot;text-sm text-brown-dark font-black&quot;&gt;القاهرة&lt;/p&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer class=&quot;bg-brown-dark pt-16 pb-8 border-t-[8px] border-orange-soft&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 sm:px-6 lg:px-8&quot;&gt;
+
+            &lt;div class=&quot;grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 text-center md:text-right&quot;&gt;
+
+                &lt;div class=&quot;space-y-4&quot;&gt;
+                    &lt;div class=&quot;flex flex-col leading-tight items-center md:items-start&quot;&gt;
+                        &lt;span class=&quot;font-english text-3xl font-semibold text-cream tracking-wide&quot;&gt;
+                            Philo&lt;span class=&quot;text-orange-soft&quot;&gt;.&lt;/span&gt;
+                        &lt;/span&gt;
+                        &lt;span class=&quot;text-sm font-bold text-beige tracking-widest&quot;&gt;Cake &amp; Cookies&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;p class=&quot;text-beige/80 max-w-xs mx-auto md:mx-0&quot;&gt;
+                        مخبوزاتك البيتية لصناعة أجمل اللحظات. تورت وكوكيز تُصنع خصيصاً لك.
+                    &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                    &lt;h4 class=&quot;text-cream font-bold text-lg mb-4&quot;&gt;روابط سريعة&lt;/h4&gt;
+                    &lt;ul class=&quot;space-y-2&quot;&gt;
+                        &lt;li&gt;&lt;a href=&quot;#home&quot; class=&quot;text-beige/80 hover:text-orange-soft transition-colors&quot;&gt;الرئيسية&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href=&quot;#products&quot; class=&quot;text-beige/80 hover:text-orange-soft transition-colors&quot;&gt;منتجاتنا&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href=&quot;#intro&quot; class=&quot;text-beige/80 hover:text-orange-soft transition-colors&quot;&gt;حكايتنا&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                    &lt;h4 class=&quot;text-cream font-bold text-lg mb-4&quot;&gt;تواصل معنا&lt;/h4&gt;
+                    &lt;ul class=&quot;space-y-3&quot;&gt;
+
+                        &lt;li class=&quot;flex items-center justify-center md:justify-start gap-3 text-beige/80&quot;&gt;
+                            &lt;i class=&quot;fa-solid fa-location-dot text-orange-soft&quot;&gt;&lt;/i&gt;
+                            &lt;span&gt;القاهرة، مصر&lt;/span&gt;
+                        &lt;/li&gt;
+
+                        &lt;li class=&quot;flex items-center justify-center md:justify-start gap-3 text-beige/80&quot;&gt;
+                            &lt;i class=&quot;fa-brands fa-whatsapp text-whatsapp text-lg&quot;&gt;&lt;/i&gt;
+                            &lt;span dir=&quot;ltr&quot;&gt;+20 106 573 9884&lt;/span&gt;
+                        &lt;/li&gt;
+
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;border-t border-brown/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-beige/60&quot;&gt;
+                &lt;p&gt;&amp;copy; 2026 فيلو كيك آند كوكيز. جميع الحقوق محفوظة.&lt;/p&gt;
+                &lt;p&gt;مخبوز بحب في القاهرة &lt;i class=&quot;fa-solid fa-heart text-orange-soft text-xs&quot;&gt;&lt;/i&gt;&lt;/p&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Floating WhatsApp Button --&gt;
+    &lt;a href=&quot;https://wa.me/201065739884&quot; target=&quot;_blank&quot; class=&quot;fixed bottom-6 left-6 md:bottom-8 md:left-8 z-50 bg-[#25D366] text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-2xl hover:bg-[#1ebe57] transition-all hover:scale-110 float-animation group&quot; aria-label=&quot;Chat on WhatsApp&quot;&gt;
+
+        &lt;i class=&quot;fa-brands fa-whatsapp&quot;&gt;&lt;/i&gt;
+
+        &lt;span class=&quot;absolute left-full ml-3 top-1/2 -translate-y-1/2 bg-white text-brown-dark text-sm font-bold px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity shadow-md pointer-events-none whitespace-nowrap hidden md:block&quot;&gt;
+            اطلب الآن
+        &lt;/span&gt;
+    &lt;/a&gt;
+
+    &lt;script&gt;
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById(&#x27;mobile-menu-btn&#x27;);
+        const mobileMenu = document.getElementById(&#x27;mobile-menu&#x27;);
+
+        mobileMenuBtn.addEventListener(&#x27;click&#x27;, () =&gt; {
+            mobileMenu.classList.toggle(&#x27;hidden&#x27;);
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll(&#x27;a&#x27;);
+
+        mobileLinks.forEach(link =&gt; {
+            link.addEventListener(&#x27;click&#x27;, () =&gt; {
+                mobileMenu.classList.add(&#x27;hidden&#x27;);
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById(&#x27;navbar&#x27;);
+
+        window.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+            if (window.scrollY &gt; 20) {
+                navbar.classList.add(&#x27;shadow-md&#x27;);
+                navbar.classList.remove(&#x27;shadow-sm&#x27;);
+            } else {
+                navbar.classList.remove(&#x27;shadow-md&#x27;);
+                navbar.classList.add(&#x27;shadow-sm&#x27;);
+            }
+        });
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</textarea></div><script>
+(function(){
+var V='978ad0063c28',mem={};
+function get(k){try{return localStorage.getItem('ph:'+k)}catch(e){return mem[k]}}
+function set(k,v){mem[k]=v;try{localStorage.setItem('ph:'+k,v)}catch(e){}}
+function time(d){return d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}
+document.querySelectorAll('.f').forEach(function(f){
+  var k=f.dataset.k,h=f.dataset.h,at=+f.dataset.at,b=f.querySelector('button'),t=f.querySelector('textarea');
+  if(at&&get(k)!==h){f.classList.add('new');f.querySelector('em').textContent='اتعدّل · '+time(new Date(at*1000))}
+  b.onclick=async function(){
+    var ok=true;
+    try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();ok=document.execCommand('copy')}
+    if(!ok){b.textContent='Press Ctrl+C';return}
+    set(k,h);f.classList.remove('new');b.textContent='Copied ✓';b.classList.add('ok');
+    setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1800)};
+});
+var live=document.getElementById('live');
+async function check(){
+  try{
+    var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    var j=await r.json();
+    if(j.version!==V){
+      /* reload only once the new page itself is being served */
+      var p=await fetch('index.html?t='+Date.now(),{cache:'no-store'});
+      if(p.ok&&(await p.text()).indexOf("V='"+j.version+"'")>-1){location.replace(location.pathname+'?v='+j.version+location.hash);return}
+    }
+    live.textContent='● متصل · آخر فحص '+new Date().toLocaleTimeString('ar-EG');
+  }catch(e){live.textContent='○ مفيش اتصال، هنحاول تاني'}
+}
+check();setInterval(check,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
+</script></body></html>

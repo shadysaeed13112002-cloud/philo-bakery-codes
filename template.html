@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>PHILO BAKERY · page code</title><style>body{background:#151718;color:#F8F5EF;font:15px "IBM Plex Sans Arabic",Inter,system-ui,sans-serif;margin:0;padding:24px 32px}h1{color:#C5A46D;margin:0 0 4px}h1 b{color:#008ACD}.sub{color:#9a9a9a;font-size:13px;margin:0 0 8px}#live{font-size:13px;color:#7fc8a5;margin:0}nav{position:sticky;top:0;background:#151718;padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;z-index:2}nav a{color:#C5A46D;border:1px solid #C5A46D;padding:6px 14px;text-decoration:none;border-radius:999px}nav a i{display:none;width:9px;height:9px;border-radius:50%;background:#F2B84B;margin-inline-start:8px}nav a.has i{display:inline-block}section{scroll-margin-top:60px;margin:20px 0;border-top:1px solid #333;padding-top:8px}h2{color:#C5A46D}.f{margin:14px 0}.h{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}.h span{color:#888;font-size:13px}.h em{display:none;font-style:normal;font-size:13px;font-weight:700;background:#F2B84B;color:#151718;padding:3px 12px;border-radius:999px}.new .h em{display:inline-block}.new textarea{border-color:#F2B84B}button{margin-inline-start:auto;background:#C5A46D;color:#151718;border:0;padding:8px 22px;font-weight:700;cursor:pointer;border-radius:999px}button.ok{background:#174D3B;color:#fff}textarea{width:100%;box-sizing:border-box;background:#1f2427;color:#ddd;border:1px solid #333;border-radius:8px;font:12px monospace;padding:12px;height:72vh}@media(max-width:600px){body{padding:16px}}</style></head><body><h1>PHILO <b>BAKERY</b> · page code</h1><p class="sub">Press Copy: one click copies the whole page.</p><p class="sub" dir="rtl">الصفحة بتتحدّث لوحدها. لو ظهرت علامة صفرا يبقى الكود اتعدّل: انسخه تاني كله وحطه مكان القديم.</p><p id="live" dir="rtl"></p>{{FIELDS}}<script>
+(function(){
+var V='{{VERSION}}',mem={};
+function get(k){try{return localStorage.getItem('ph:'+k)}catch(e){return mem[k]}}
+function set(k,v){mem[k]=v;try{localStorage.setItem('ph:'+k,v)}catch(e){}}
+function time(d){return d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}
+document.querySelectorAll('.f').forEach(function(f){
+  var k=f.dataset.k,h=f.dataset.h,at=+f.dataset.at,b=f.querySelector('button'),t=f.querySelector('textarea');
+  if(at&&get(k)!==h){f.classList.add('new');f.querySelector('em').textContent='اتعدّل · '+time(new Date(at*1000))}
+  b.onclick=async function(){
+    var ok=true;
+    try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();ok=document.execCommand('copy')}
+    if(!ok){b.textContent='Press Ctrl+C';return}
+    set(k,h);f.classList.remove('new');b.textContent='Copied ✓';b.classList.add('ok');
+    setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1800)};
+});
+var live=document.getElementById('live');
+async function check(){
+  try{
+    var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    var j=await r.json();
+    if(j.version!==V){
+      /* reload only once the new page itself is being served */
+      var p=await fetch('index.html?t='+Date.now(),{cache:'no-store'});
+      if(p.ok&&(await p.text()).indexOf("V='"+j.version+"'")>-1){location.replace(location.pathname+'?v='+j.version+location.hash);return}
+    }
+    live.textContent='● متصل · آخر فحص '+new Date().toLocaleTimeString('ar-EG');
+  }catch(e){live.textContent='○ مفيش اتصال، هنحاول تاني'}
+}
+check();setInterval(check,20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
+</script></body></html>

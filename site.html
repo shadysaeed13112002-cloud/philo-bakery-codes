@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيلو كيك آند كوكيز | Philo Cake & Cookies</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#fdfbf7',
+                        beige: '#f4e6d4',
+                        brown: {
+                            light: '#8c6b5d',
+                            DEFAULT: '#5c3a21',
+                            dark: '#3e2413'
+                        },
+                        orange: {
+                            soft: '#e07a5f',
+                            hover: '#c96449'
+                        },
+                        whatsapp: '#25D366'
+                    },
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fdfbf7;
+            color: #5c3a21;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f4e6d4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #8c6b5d;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5c3a21;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(92, 58, 33, 0.8), rgba(92, 58, 33, 0.4));
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-cream/95 backdrop-blur-sm shadow-sm border-b border-beige/50" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-wheat-awn text-orange-soft text-2xl"></i>
+                    <div class="flex flex-col leading-tight pt-1">
+                        <span class="font-arabic text-xl sm:text-2xl font-bold text-brown-dark">فيلو كيك آند كوكيز</span>
+                        <span class="text-xs font-bold text-brown-light tracking-widest">مخبوزات بيتي</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#home" class="text-brown hover:text-orange-soft font-medium transition-colors">الرئيسية</a>
+                    <a href="#intro" class="text-brown hover:text-orange-soft font-medium transition-colors">حكايتنا</a>
+                    <a href="#products" class="text-brown hover:text-orange-soft font-medium transition-colors">قائمة المخبوزات</a>
+
+                    <a href="https://wa.me/201065739884" target="_blank" rel="noopener noreferrer" class="bg-brown text-cream px-6 py-2 rounded-full font-bold hover:bg-brown-dark transition-colors shadow-md hover:shadow-lg flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        اطلب دلوقتي
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brown hover:text-orange-soft focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-beige">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#home" class="block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg">الرئيسية</a>
+                <a href="#intro" class="block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg">حكايتنا</a>
+                <a href="#products" class="block px-3 py-2 text-brown font-medium hover:bg-beige rounded-lg">قائمة المخبوزات</a>
+
+                <a href="https://wa.me/201065739884" target="_blank" class="mt-4 inline-flex justify-center items-center gap-2 w-full bg-orange-soft text-cream px-6 py-3 rounded-xl font-bold hover:bg-orange-hover transition-colors shadow-md">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    اطلب عبر واتساب
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-20 pb-16 md:pt-32 md:pb-32 flex items-center min-h-[90vh]">
+
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1600&q=80" alt="Philo Bakery Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <div class="text-center lg:text-right w-full">
+                    <span class="inline-block py-1 px-3 rounded-full bg-orange-soft/20 text-cream backdrop-blur-sm border border-orange-soft/30 text-sm font-bold mb-4">
+                        مخبوزات بيتي من القاهرة من 2020
+                    </span>
+
+                    <h1 class="text-4xl md:text-6xl font-bold text-cream leading-tight mb-6">
+                        تورت وكوكيز.. <br>
+                        <span class="text-orange-soft pr-2">تخطف الأنفاس</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-beige mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0">
+                        تورت مناسبات وكوكيز بتتخبز طازة على طلبك وبتوصل لكل مكان في القاهرة.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/201065739884" target="_blank" class="bg-orange-soft text-cream px-8 py-4 rounded-full font-bold hover:bg-orange-hover transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 text-lg">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            اطلب تورتتك
+                        </a>
+
+                        <a href="tel:+201065739884" class="bg-transparent border-2 border-beige text-beige px-8 py-4 rounded-full font-bold hover:bg-beige hover:text-brown-dark transition-all flex items-center justify-center text-lg">
+                            سمعنا صوتك
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="flex flex-col gap-5 justify-center items-center lg:items-end mt-8 lg:mt-0">
+
+                    <div class="w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform">
+                        <div class="bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
+                            <i class="fa-solid fa-sun text-cream text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg leading-tight">مخبوز طازة، مش مجمّد أبدًا</span>
+                            <span class="text-sm text-beige/80 mt-1">علشان نضمنلك طعم طازج ومميز</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform lg:mr-8">
+                        <div class="bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
+                            <i class="fa-solid fa-truck-fast text-cream text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg leading-tight">توصيل لكل القاهرة</span>
+                            <span class="text-sm text-beige/80 mt-1">تورتتك بتوصلك آمنة لحد باب البيت</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full sm:w-3/4 lg:w-4/5 flex items-center gap-4 bg-cream/10 backdrop-blur-md p-4 rounded-2xl border border-cream/20 text-cream shadow-lg hover:-translate-y-1 transition-transform lg:mr-16">
+                        <div class="bg-orange-soft/90 w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
+                            <i class="fa-solid fa-leaf text-cream text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg leading-tight">مكونات طبيعية 100%</span>
+                            <span class="text-sm text-beige/80 mt-1">بدون مواد حافظة أو إضافات صناعية</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="py-16 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+            <span class="inline-block text-orange-soft font-bold text-lg mb-3">
+                حكاية بدأت من البيت ❤️
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-brown-dark mb-6">
+                من مطبخ فيلو.. لكل بيت في القاهرة
+            </h2>
+
+            <p class="text-brown-light text-lg md:text-xl leading-relaxed">
+                بدأت حكاية فيلو سنة 2020، لما قرر فيلو يحوّل شغفه بالخبز
+                لصناعة مخبوزات وحلويات مميزة من مطبخه.
+                والنهارده، الحلم كبر وبقى فيلو كيك آند كوكيز بيخدم مئات العائلات
+                في القاهرة، وبنقدملهم تورت وكوكيز بتتعمل بحب واهتمام
+                في كل تفصيلة.
+            </p>
+
+            <div class="w-24 h-1 bg-orange-soft mx-auto rounded-full mt-8"></div>
+        </div>
+    </section>
+
+    <!-- Why Philo Section -->
+    <section id="why-us" class="py-20 bg-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-14">
+                <span class="text-orange-soft font-bold text-lg mb-3 block">
+                    بنحب نكون اختياركم ❤️
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-bold text-brown-dark mb-4">
+                    ليه فيلو؟
+                </h2>
+
+                <p class="text-brown-light text-lg md:text-xl mb-6">
+                    تلات أسباب بتخلي عملاءنا يرجعوا تاني
+                </p>
+
+                <div class="h-1 w-24 bg-orange-soft mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة الأولى</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة الثانية</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة الثالثة</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة الرابعة</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة الخامسة</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-orange-soft/10 text-orange-soft rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brown-dark mb-3">عنوان الميزة السادسة</h3>
+                    <p class="text-brown-light leading-relaxed">اكتب وصف الميزة هنا لاحقًا...</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-brown-dark mb-4">قائمة مخبوزاتنا</h2>
+                <div class="h-1 w-24 bg-orange-soft mx-auto rounded-full mb-6"></div>
+                <p class="text-brown-light max-w-2xl mx-auto text-lg">
+                    كل قطعة بتطلع من مطبخنا بتكون مخبوزة مخصوص عشانك، طازة وبأجود الخامات المتاحة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+                <!-- Product 1 -->
+                <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-beige/60">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="تورت مناسبات" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-4 right-4 bg-cream/90 backdrop-blur-sm text-brown-dark text-sm font-bold px-4 py-1 rounded-full shadow-sm">
+                            حسب الطلب
+                        </div>
+                    </div>
+
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brown-dark mb-3">تورت مناسبات</h3>
+
+                        <p class="text-brown-light mb-6 leading-relaxed">
+                            تورتات مصممة خصيصاً لأعياد الميلاد، حفلات الزفاف، والمناسبات الخاصة لتناسب ذوقكم وتكمل فرحتكم.
+                        </p>
+
+                        <a href="https://wa.me/201065739884?text=أهلاً، حابب استفسر عن تورت المناسبات" target="_blank" class="inline-flex items-center gap-2 text-orange-soft font-bold hover:text-orange-hover transition-colors group-hover:gap-3">
+                            <span>احجز تورتتك</span>
+                            <i class="fa-solid fa-arrow-left mt-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group bg-white rounded-[2rem] shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden border border-beige/60">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" alt="كوكيز حسب الطلب" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                        <div class="absolute top-4 right-4 bg-cream/90 backdrop-blur-sm text-brown-dark text-sm font-bold px-4 py-1 rounded-full shadow-sm">
+                            طازج يومياً
+                        </div>
+                    </div>
+
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brown-dark mb-3">كوكيز حسب الطلب</h3>
+
+                        <p class="text-brown-light mb-6 leading-relaxed">
+                            كوكيز طازجة وهشة تذوب في الفم، يمكنك طلبها بالنكهات والأشكال التي تفضلها.
+                        </p>
+
+                        <a href="https://wa.me/201065739884?text=أهلاً، حابب استفسر عن الكوكيز" target="_blank" class="inline-flex items-center gap-2 text-orange-soft font-bold hover:text-orange-hover transition-colors group-hover:gap-3">
+                            <span>اطلب بوكس الكوكيز</span>
+                            <i class="fa-solid fa-arrow-left mt-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-beige relative overflow-hidden">
+
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-cream rounded-full mix-blend-overlay opacity-50 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-orange-soft rounded-full mix-blend-overlay opacity-20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+
+                <div class="lg:w-1/2 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brown-dark">
+                        عن مخبز فيلو..
+                        <br>
+                        <span class="text-orange-soft text-2xl md:text-3xl font-english mt-2 block">
+                            Philo Bakery
+                        </span>
+                    </h2>
+
+                    <p class="text-brown text-lg leading-relaxed">
+                        بدأت الحكاية من شغفنا برائحة المخبوزات الدافئة في البيت.
+                        إحنا مش مجرد محل حلويات،
+                        <strong>فيلو كيك آند كوكيز</strong> هو مخبز بيتي في قلب
+                        <strong>القاهرة</strong>، بيتعامل مع كل أوردر كأنه طالع لأهل البيت.
+                    </p>
+
+                    <p class="text-brown text-lg leading-relaxed">
+                        بنضمنلك نظافة الخامات، الجودة العالية، والإهتمام بأدق تفاصيل التصميم
+                        عشان تورتتك أو الكوكيز بتاعتك تطلع أحلى من الصورة اللي في خيالك.
+                    </p>
+                </div>
+
+                <div class="lg:w-1/2 w-full">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-brown rounded-[2rem] transform translate-x-4 translate-y-4"></div>
+
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Baking with love" class="relative rounded-[2rem] w-full h-[400px] object-cover shadow-xl border-4 border-cream z-10">
+
+                        <div class="absolute -left-6 top-10 bg-white p-4 rounded-2xl shadow-xl z-20 animate-bounce" style="animation-duration: 3s;">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-heart text-orange-soft text-2xl"></i>
+                                <div>
+                                    <p class="text-xs text-brown-light font-bold">مخبوز بحب في</p>
+                                    <p class="text-sm text-brown-dark font-black">القاهرة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brown-dark pt-16 pb-8 border-t-[8px] border-orange-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 text-center md:text-right">
+
+                <div class="space-y-4">
+                    <div class="flex flex-col leading-tight items-center md:items-start">
+                        <span class="font-english text-3xl font-semibold text-cream tracking-wide">
+                            Philo<span class="text-orange-soft">.</span>
+                        </span>
+                        <span class="text-sm font-bold text-beige tracking-widest">Cake & Cookies</span>
+                    </div>
+
+                    <p class="text-beige/80 max-w-xs mx-auto md:mx-0">
+                        مخبوزاتك البيتية لصناعة أجمل اللحظات. تورت وكوكيز تُصنع خصيصاً لك.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-cream font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-beige/80 hover:text-orange-soft transition-colors">الرئيسية</a></li>
+                        <li><a href="#products" class="text-beige/80 hover:text-orange-soft transition-colors">منتجاتنا</a></li>
+                        <li><a href="#intro" class="text-beige/80 hover:text-orange-soft transition-colors">حكايتنا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-cream font-bold text-lg mb-4">تواصل معنا</h4>
+                    <ul class="space-y-3">
+
+                        <li class="flex items-center justify-center md:justify-start gap-3 text-beige/80">
+                            <i class="fa-solid fa-location-dot text-orange-soft"></i>
+                            <span>القاهرة، مصر</span>
+                        </li>
+
+                        <li class="flex items-center justify-center md:justify-start gap-3 text-beige/80">
+                            <i class="fa-brands fa-whatsapp text-whatsapp text-lg"></i>
+                            <span dir="ltr">+20 106 573 9884</span>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-brown/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-beige/60">
+                <p>&copy; 2026 فيلو كيك آند كوكيز. جميع الحقوق محفوظة.</p>
+                <p>مخبوز بحب في القاهرة <i class="fa-solid fa-heart text-orange-soft text-xs"></i></p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201065739884" target="_blank" class="fixed bottom-6 left-6 md:bottom-8 md:left-8 z-50 bg-[#25D366] text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-2xl hover:bg-[#1ebe57] transition-all hover:scale-110 float-animation group" aria-label="Chat on WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+        <span class="absolute left-full ml-3 top-1/2 -translate-y-1/2 bg-white text-brown-dark text-sm font-bold px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity shadow-md pointer-events-none whitespace-nowrap hidden md:block">
+            اطلب الآن
+        </span>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+    </script>
+
+</body>
+</html>
